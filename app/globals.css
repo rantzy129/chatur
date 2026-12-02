@@ -269,4 +269,39 @@ button, a, [role="button"] {
     opacity: 1 !important;
     filter: none !important;
   }
+
+  .snowflake-particle {
+    display: none !important;
+  }
+}
+
+/* ── Holiday Snowfall Overlay ─────────────────────────────────────── */
+@keyframes snowfall-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 110vh, 0);
+  }
+}
+
+@keyframes snowfall-sway {
+  0%, 100% {
+    transform: translateX(calc(var(--sway, 24px) * -0.5)) rotate(0deg);
+  }
+  50% {
+    transform: translateX(calc(var(--sway, 24px) * 0.5)) rotate(180deg);
+  }
+}
+
+.snowflake-fall {
+  animation: snowfall-fall var(--fall-duration, 14s) linear infinite;
+  animation-delay: var(--fall-delay, 0s);
+  will-change: transform;
+}
+
+.snowflake-sway {
+  animation: snowfall-sway var(--sway-duration, 5s) ease-in-out infinite;
+  animation-delay: var(--sway-delay, 0s);
+  will-change: transform;
 }

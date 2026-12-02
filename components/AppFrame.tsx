@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import ChatbotWidget from "@/components/ChatbotWidget";
+import Snowfall from "@/components/Snowfall";
+import HolidayFloater from "@/components/HolidayFloater";
 
 export default function AppFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -71,6 +73,8 @@ export default function AppFrame({ children }: { children: React.ReactNode }) {
         isLightPage ? "bg-[#EDEDF0]" : "bg-tactical-grid"
       }`}
     >
+      <Snowfall />
+      <HolidayFloater />
       <Navbar />
       <main
         className={`flex-1 w-full ${

@@ -9,6 +9,7 @@ import {
   ShieldCheck,
   Crosshair,
   Sparkles,
+  Snowflake,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { fireConfetti } from "@/lib/confetti";
@@ -98,8 +99,9 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
     >
       {/* ─── SECTION HEADER (SKRIPT.GG TAKE CONTROL) ────────────────── */}
       <div className="relative z-10 text-center mb-10 sm:mb-16 max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-[11px] font-mono font-bold tracking-widest text-[#E53935] uppercase shadow-xs">
-          TAKE CONTROL
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-[11px] font-mono font-bold tracking-widest text-[#E53935] uppercase shadow-xs">
+          <Snowflake className="h-3.5 w-3.5" />
+          <span>CHRISTMAS SALE • LIMITED HOLIDAY DROP</span>
         </div>
 
         <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-[3.8rem] font-bold font-sans tracking-tight text-black leading-[1.06]">
@@ -294,33 +296,41 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   </div>
 
                   {/* Duration Selector Pills */}
-                  <div className="grid grid-cols-3 gap-2 max-w-md w-full">
+                  <div className="grid grid-cols-3 gap-2 max-w-md w-full pt-1">
                     {selectedProduct === "cheats" && (
                       <button
                         type="button"
                         onClick={() => setSelectedDuration("weekly")}
-                        className={`py-2 px-2 sm:px-3 rounded-xl border text-center transition-all cursor-pointer ${
+                        className={`relative py-2.5 px-2 sm:px-3 rounded-xl border text-center transition-all cursor-pointer ${
                           selectedDuration === "weekly"
                             ? "bg-black text-white border-black shadow-xs"
                             : "bg-white text-zinc-700 border-zinc-200 hover:bg-zinc-50"
                         }`}
                       >
+                        <span className="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full text-[8px] font-black uppercase tracking-wider bg-emerald-600 text-white whitespace-nowrap shadow-xs">
+                          -20%
+                        </span>
                         <span className="block text-xs font-bold whitespace-nowrap">1 Week</span>
-                        <span className="block text-[11px] font-mono opacity-80">₱1,000</span>
+                        <span className="block text-[10px] font-mono line-through opacity-45">₱1,250</span>
+                        <span className="block text-[11px] font-mono font-bold">₱1,000</span>
                       </button>
                     )}
 
                     <button
                       type="button"
                       onClick={() => setSelectedDuration("monthly")}
-                      className={`py-2 px-2 sm:px-3 rounded-xl border text-center transition-all cursor-pointer ${
+                      className={`relative py-2.5 px-2 sm:px-3 rounded-xl border text-center transition-all cursor-pointer ${
                         selectedDuration === "monthly"
                           ? "bg-black text-white border-black shadow-xs"
                           : "bg-white text-zinc-700 border-zinc-200 hover:bg-zinc-50"
                       }`}
                     >
+                      <span className="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full text-[8px] font-black uppercase tracking-wider bg-emerald-600 text-white whitespace-nowrap shadow-xs">
+                        -20%
+                      </span>
                       <span className="block text-xs font-bold whitespace-nowrap">1 Month</span>
-                      <span className="block text-[11px] font-mono opacity-80">₱2,000</span>
+                      <span className="block text-[10px] font-mono line-through opacity-45">₱2,500</span>
+                      <span className="block text-[11px] font-mono font-bold">₱2,000</span>
                     </button>
 
                     <button
@@ -329,30 +339,37 @@ export default function PricingSection({ onSelectPlan }: PricingSectionProps) {
                         setSelectedDuration("lifetime");
                         fireConfetti({ count: 90 });
                       }}
-                      className={`relative py-2 px-2 sm:px-3 rounded-xl border text-center transition-all cursor-pointer ${
+                      className={`relative py-2.5 px-2 sm:px-3 rounded-xl border text-center transition-all cursor-pointer ${
                         selectedDuration === "lifetime"
                           ? "bg-black text-white border-black shadow-xs"
                           : "bg-white text-zinc-700 border-zinc-200 hover:bg-zinc-50"
                       }`}
                     >
                       <span className="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full text-[8px] font-black uppercase tracking-wider bg-[#E53935] text-white whitespace-nowrap shadow-xs">
-                        -70%
+                        -70% XMAS
                       </span>
                       <span className="block text-xs font-bold whitespace-nowrap">Lifetime</span>
-                      <span className="block text-[11px] font-mono opacity-80">₱5,000</span>
+                      <span className="block text-[10px] font-mono line-through opacity-45">₱16,500</span>
+                      <span className="block text-[11px] font-mono font-bold">₱5,000</span>
                     </button>
                   </div>
 
                   {/* Action Button: "Buy Now ₱{Price}" */}
                   <div className="space-y-2 pt-1">
-                    <button
-                      type="button"
-                      onClick={handleBuyNow}
-                      className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#E53935] hover:bg-[#c62828] active:scale-95 text-white font-bold font-sans text-sm sm:text-base tracking-wide flex items-center justify-center gap-2.5 transition-all shadow-md hover:shadow-xl shadow-red-500/20 hover:shadow-red-500/30 cursor-pointer"
-                    >
-                      <span>Buy Now ₱{currentPrice.toLocaleString()}</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </button>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={handleBuyNow}
+                        className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#E53935] hover:bg-[#c62828] active:scale-95 text-white font-bold font-sans text-sm sm:text-base tracking-wide flex items-center justify-center gap-2.5 transition-all shadow-md hover:shadow-xl shadow-red-500/20 hover:shadow-red-500/30 cursor-pointer"
+                      >
+                        <span>Buy Now ₱{currentPrice.toLocaleString()}</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </button>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                        <Snowflake className="h-3.5 w-3.5 text-emerald-600" />
+                        Holiday Sale Applied
+                      </span>
+                    </div>
 
                     <div>
                       <button

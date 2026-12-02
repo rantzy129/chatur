@@ -11,6 +11,7 @@ import {
   Crosshair,
   Cpu,
   Layers,
+  Snowflake,
 } from "lucide-react";
 import PricingSection from "@/components/ui/pricing-section";
 import { PaperCutDivider } from "@/components/ui/PaperCutDivider";
@@ -111,6 +112,17 @@ export default function HomePage() {
               <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z" />
             </svg>
           </div>
+
+          {/* Holiday Sale Pill */}
+          <a
+            href="#pricing"
+            className="mb-3 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-red-500/20 shadow-xs backdrop-blur-md text-[11px] sm:text-xs font-sans font-bold text-zinc-800 hover:border-red-500/40 transition-colors"
+          >
+            <Snowflake className="h-3.5 w-3.5 text-[#E53935]" />
+            <span>Christmas Sale Live</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-[#E53935] font-extrabold">Save up to 70%</span>
+          </a>
 
           {/* Main Title */}
           <h1 className="text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] xl:text-[7.5rem] font-black tracking-tight text-black font-sans leading-none whitespace-nowrap">
